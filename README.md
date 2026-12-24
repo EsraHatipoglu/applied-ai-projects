@@ -1,162 +1,114 @@
 # Applied AI Projects | Güncel Yapay Zeka Uygulamaları
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)
+![CI](https://github.com/EsraHatipoglu/applied-ai-projects/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikit-learn&logoColor=white)
-![pandas](https://img.shields.io/badge/pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-> End-to-end comparative machine learning experiments across **2 multi-class classification** and **1 regression** dataset (9 models total), using stratified splitting and train-only feature scaling to prevent data leakage.
->
-> *Katmanlı veri ayrımı ve yalnızca eğitim verisi üzerinde öğrenilen ölçekleme ile **2 çok sınıflı sınıflandırma** ve **1 regresyon** problemi üzerinde uçtan uca karşılaştırmalı makine öğrenmesi çalışmaları (toplam 9 model).*
+A production-structured, reproducible Python ML benchmark suite comparing **9 models** across **2 multi-class classification** tasks (`Iris`, `Wine`) and **1 regression** task (`Diabetes`). Features leak-free `scikit-learn` `Pipeline` wrappers, 5-fold cross-validation, CLI runner, automated diagnostic plots, model persistence (`.joblib`), unit/integration tests, and GitHub Actions CI.
 
----
-
-## English
-
-### Overview
-
-This repository evaluates three machine learning algorithms per dataset across two multi-class classification tasks and one regression task (9 trained models in total):
-
-| Dataset | Shape | Target | Task | Missing Values |
-| :--- | :---: | :---: | :---: | :---: |
-| `G01_Iris_Cicekleri.csv` | 150 × 5 | `species` | Classification (3 classes) | 0 |
-| `G02_Kimyasal_Olcumler.csv` | 178 × 14 | `wine_class` | Classification (3 classes) | 0 |
-| `G03_Diyabet_Ilerleme_Verisi.csv` | 442 × 11 | `progression_score` | Regression (continuous) | 0 |
-
-### Methodology
-
-- **Data Exploration:** Confirmed zero missing (`NaN`) values across all three datasets and separated features (`X`) from target variables (`y`).
-- **Train / Test Split:** 80% / 20% split with `random_state=42` (`stratify=y` applied for both classification datasets).
-- **Feature Scaling:** `StandardScaler` is fit exclusively on the training set (`fit_transform`) and applied to the test set (`transform`) to prevent data leakage.
-- **Evaluation Metrics:** `Accuracy` & `Macro-F1` for classification; `MAE` & `R²` for regression.
-
-### Results
-
-#### 1. Iris Species (`G01_Iris_Cicekleri.csv`) — *Multi-Class Classification*
-
-*4 morphological features · 30 test samples*
-
-| Model | Key Parameters | Accuracy | Macro-F1 |
-| :--- | :--- | :---: | :---: |
-| **SVC** | RBF kernel, `random_state=42` | **0.9667** | **0.9666** |
-| Logistic Regression | `max_iter=1000` | 0.9333 | 0.9333 |
-| KNN | `n_neighbors=5` | 0.9333 | 0.9327 |
-
-*Takeaway:* SVC with an RBF kernel achieved the highest accuracy (96.67%) by capturing the nonlinear decision boundary between the two partially overlapping classes.
-
-#### 2. Wine Chemical Measurements (`G02_Kimyasal_Olcumler.csv`) — *Multi-Class Classification*
-
-*13 chemical features · 36 test samples*
-
-| Model | Key Parameters | Accuracy | Macro-F1 |
-| :--- | :--- | :---: | :---: |
-| **KNN** | `n_neighbors=5` | **0.9722** | **0.9718** |
-| Logistic Regression | `max_iter=1000` | 0.9722 | 0.9710 |
-| SVC | RBF kernel, `random_state=42` | 0.9722 | 0.9710 |
-
-*Takeaway:* All three models correctly classified 35 out of 36 test samples (97.22%), demonstrating the strong impact of `StandardScaler` on distance- and margin-based algorithms when features span different units.
-
-#### 3. Diabetes Progression (`G03_Diyabet_Ilerleme_Verisi.csv`) — *Regression*
-
-*10 clinical & serum features · 89 test samples*
-
-| Model | Key Parameters | MAE | R² |
-| :--- | :--- | :---: | :---: |
-| **Ridge Regression** | `alpha=1.0` | 42.8120 | **0.4541** |
-| **Linear Regression** | Ordinary Least Squares | **42.7941** | 0.4526 |
-| Random Forest Regressor | `n_estimators=100, random_state=42` | 44.1701 | 0.4415 |
-
-*Takeaway:* Regularized and ordinary linear models outperformed Random Forest because the underlying feature-target relationship is largely linear with multicollinearity among clinical predictors.
-
-### Summary Table
-
-| Dataset | Best Model | Best Score |
-| :--- | :--- | :--- |
-| Iris (`G01`) | SVC (RBF) | Accuracy: `0.9667` / Macro-F1: `0.9666` |
-| Wine (`G02`) | KNN (`k=5`) | Accuracy: `0.9722` / Macro-F1: `0.9718` |
-| Diabetes (`G03`) | Ridge / Linear Regression | MAE: `42.7941` / R²: `0.4541` |
-
-### How to Run
-
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Place the dataset CSV files in the project root directory:
-   - `G01_Iris_Cicekleri.csv`
-   - `G02_Kimyasal_Olcumler.csv`
-   - `G03_Diyabet_Ilerleme_Verisi.csv`
-   > **Note:** Course dataset CSV files are not included in this repository.
-3. Run the script:
-   ```bash
-   python odevi_calistir.py
-   ```
+*`Iris`, `Wine` ve `Diabetes` veri kümeleri üzerinde **9 modeli** karşılaştıran; veri sızıntısından arındırılmış `Pipeline` mimarisine, 5 katlı çapraz doğrulamaya, CLI arayüzüne, otomatik grafik üretimine, testlere ve GitHub Actions CI entegrasyonuna sahip uçtan uca makine öğrenmesi projesi.*
 
 ---
 
-## Türkçe
+## Project Architecture
 
-### Genel Bakış
-
-Bu depo, iki çok sınıflı sınıflandırma ve bir regresyon problemi üzerinde toplam dokuz farklı makine öğrenmesi modelinin karşılaştırmalı performans analizini içermektedir:
-
-| Veri Kümesi | Boyut | Hedef Sütun | Problem Türü | Eksik Değer |
-| :--- | :---: | :---: | :---: | :---: |
-| `G01_Iris_Cicekleri.csv` | 150 × 5 | `species` | Sınıflandırma (3 sınıf) | 0 |
-| `G02_Kimyasal_Olcumler.csv` | 178 × 14 | `wine_class` | Sınıflandırma (3 sınıf) | 0 |
-| `G03_Diyabet_Ilerleme_Verisi.csv` | 442 × 11 | `progression_score` | Regresyon (Sürekli) | 0 |
-
-### Yöntem ve Değerlendirme Protokolü
-
-- **Veri Keşfi:** Üç veri kümesinde de eksik (`NaN`) değer bulunmadığı doğrulanmış, öznitelikler (`X`) ve hedef (`y`) ayrıştırılmıştır.
-- **Eğitim / Test Ayrımı:** Tekrarlanabilirlik için `random_state=42` ile %80 eğitim / %20 test ayrımı; sınıflandırmada sınıf dengesini korumak için `stratify=y` uygulanmıştır.
-- **Öznitelik Ölçekleme:** Veri sızıntısını (data leakage) önlemek için `StandardScaler` yalnızca eğitim verisine `fit_transform()`, test verisine ise `transform()` ile uygulanmıştır.
-- **Başarı Metrikleri:** Sınıflandırmada `Accuracy` ve `Macro-F1`; regresyonda `MAE` ve `R²`.
-
-### Sonuçlar ve Değerlendirme
-
-#### 1. Iris Çiçek Türleri (`G01_Iris_Cicekleri.csv`)
-
-| Algoritma | Temel Parametreler | Accuracy | Macro-F1 |
-| :--- | :--- | :---: | :---: |
-| **SVC** | RBF çekirdeği, `random_state=42` | **0.9667** | **0.9666** |
-| Logistic Regression | `max_iter=1000` | 0.9333 | 0.9333 |
-| KNN | `n_neighbors=5` | 0.9333 | 0.9327 |
-
-*Yorum:* Kısmen örtüşen sınıflar arasında doğrusal olmayan karar sınırı oluşturabilen RBF çekirdekli SVC, %96.67 doğrulukla en yüksek başarıyı elde etmiştir.
-
-#### 2. Şarap Kimyasal Ölçümleri (`G02_Kimyasal_Olcumler.csv`)
-
-| Algoritma | Temel Parametreler | Accuracy | Macro-F1 |
-| :--- | :--- | :---: | :---: |
-| **KNN** | `n_neighbors=5` | **0.9722** | **0.9718** |
-| Logistic Regression | `max_iter=1000` | 0.9722 | 0.9710 |
-| SVC | RBF çekirdeği, `random_state=42` | 0.9722 | 0.9710 |
-
-*Yorum:* Üç algoritma da 36 test örneğinden 35'ini doğru tahmin etmiştir (%97.22). Farklı birimlerdeki 13 kimyasal özniteliğin `StandardScaler` ile ölçeklenmesi yüksek kararlılık sağlamıştır.
-
-#### 3. Diyabet İlerleme Skoru (`G03_Diyabet_Ilerleme_Verisi.csv`)
-
-| Algoritma | Temel Parametreler | MAE | R² |
-| :--- | :--- | :---: | :---: |
-| **Ridge Regression** | `alpha=1.0` | 42.8120 | **0.4541** |
-| **Linear Regression** | Varsayılan en küçük kareler | **42.7941** | 0.4526 |
-| Random Forest Regressor | `n_estimators=100, random_state=42` | 44.1701 | 0.4415 |
-
-*Yorum:* Klinik göstergeler ile ilerleme skoru arasındaki ilişkinin büyük ölçüde doğrusal olması ve çoklu doğrusal bağlantı nedeniyle L2 düzenlileştirmeli Ridge ve doğrusal regresyon modelleri ağaç topluluğunun önüne geçmiştir.
-
-### Çalıştırma
-
-```bash
-pip install -r requirements.txt
-python odevi_calistir.py
+```text
+applied-ai-projects/
+├── .github/workflows/ci.yml        # GitHub Actions CI (Python 3.11 & 3.12)
+├── pyproject.toml                  # Packaging & `applied-ai` CLI entry point
+├── requirements.txt
+├── LICENSE                         # MIT License
+├── src/applied_ai/
+│   ├── datasets.py                 # Loads Iris, Wine, Diabetes (or local CSV overrides)
+│   ├── modeling.py                 # Leak-free Pipeline & model registry
+│   ├── evaluation.py               # Hold-out test + 5-fold CV evaluation
+│   ├── visualization.py            # Comparison, confusion matrix & residual plots
+│   └── cli.py                      # Command-line runner (`--task`, `--save-models`, ...)
+├── tests/test_pipeline.py          # 7 unit & integration tests
+└── reports/
+    ├── metrics.json                # Machine-readable benchmark output
+    ├── metrics_summary.csv         # Tabular summary across all 9 models
+    └── figures/                    # Auto-generated diagnostic PNGs
 ```
 
-> **Not:** Ders kapsamında kullanılan `.csv` veri dosyaları (`G01_Iris_Cicekleri.csv`, `G02_Kimyasal_Olcumler.csv`, `G03_Diyabet_Ilerleme_Verisi.csv`) bu depoya dahil edilmemiştir. Kodu çalıştırmadan önce bu dosyaları proje ana dizinine ekleyiniz.
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/EsraHatipoglu/applied-ai-projects.git
+cd applied-ai-projects
+pip install -e ".[dev]"
+
+# Run all 3 benchmarks, export metrics & generate plots
+applied-ai --task all --save-models
+
+# Or run a single task via module invocation
+PYTHONPATH=src python -m applied_ai --task iris
+
+# Run unit & integration tests
+pytest -v
+```
+
+> Works out of the box with zero manual dataset downloads — `datasets.py` automatically loads the canonical `scikit-learn` datasets (while optionally supporting local CSV overrides via `--data-dir`).
 
 ---
 
-## Tech Stack
+## Benchmark Results (Hold-Out 80/20 + 5-Fold CV)
 
-- **Language:** Python
-- **Libraries:** `pandas`, `scikit-learn`
-- **Author:** Esra Hatipoğlu — [GitHub](https://github.com/EsraHatipoglu)
+### 1. Iris Species Classification (`150 × 5`, 3 classes)
+
+| Model | Test Accuracy | Test Macro-F1 | 5-Fold CV Macro-F1 |
+| :--- | :---: | :---: | :---: |
+| **SVC (RBF)** | **0.9667** | **0.9666** | **0.9665 ± 0.0167** |
+| Logistic Regression | 0.9333 | 0.9333 | 0.9580 ± 0.0268 |
+| KNN (`k=5`) | 0.9333 | 0.9327 | 0.9580 ± 0.0268 |
+
+| Model Comparison | Confusion Matrix (SVC) |
+| :---: | :---: |
+| ![Iris Comparison](reports/figures/iris_comparison.png) | ![Iris Confusion Matrix](reports/figures/iris_confusion_matrix.png) |
+
+### 2. Wine Cultivar Classification (`178 × 14`, 3 classes)
+
+| Model | Test Accuracy | Test Macro-F1 | 5-Fold CV Macro-F1 |
+| :--- | :---: | :---: | :---: |
+| **KNN (`k=5`)** | **0.9722** | **0.9718** | 0.9512 ± 0.0365 |
+| Logistic Regression | 0.9722 | 0.9710 | 0.9796 ± 0.0273 |
+| **SVC (RBF)** | **0.9722** | 0.9710 | **0.9865 ± 0.0167** |
+
+| Model Comparison | Confusion Matrix (KNN) |
+| :---: | :---: |
+| ![Wine Comparison](reports/figures/wine_comparison.png) | ![Wine Confusion Matrix](reports/figures/wine_confusion_matrix.png) |
+
+### 3. Diabetes Progression Regression (`442 × 11`, continuous)
+
+| Model | Test MAE | Test RMSE | Test R² | 5-Fold CV R² |
+| :--- | :---: | :---: | :---: | :---: |
+| **Ridge (`alpha=1.0`)** | 42.8120 | **53.7775** | **0.4541** | **0.4808 ± 0.0404** |
+| Linear Regression | **42.7941** | 53.8534 | 0.4526 | 0.4804 ± 0.0409 |
+| Random Forest Regressor | 44.1712 | 54.3984 | 0.4415 | 0.3983 ± 0.0719 |
+
+| Model Comparison | Diagnostics (Ridge) |
+| :---: | :---: |
+| ![Diabetes Comparison](reports/figures/diabetes_comparison.png) | ![Diabetes Residuals](reports/figures/diabetes_residuals.png) |
+
+---
+
+## Türkçe Özet
+
+Bu proje, klasik bir ders ödevinden tam donanımlı ve yeniden üretilebilir bir Python makine öğrenmesi paketine dönüştürülmüştür:
+
+- **Sıfır kurulum maliyeti:** `Iris`, `Wine` ve `Diabetes` veri kümeleri doğrudan `scikit-learn` üzerinden yüklenir; isteğe bağlı `--data-dir` ile yerel CSV desteği sunar.
+- **Veri sızıntısı önleme:** `StandardScaler` her modelde `Pipeline` içinde kapsüllenerek hem %80/%20 test ayrımında hem 5 katlı çapraz doğrulamada yalnızca eğitim katlarına `fit` edilir.
+- **CLI & Test & CI:** Komut satırı arayüzü (`applied-ai --task all --save-models`), 7 otomatik test ve Python 3.11/3.12 GitHub Actions iş akışı içerir.
+- **Öne çıkan bulgular:**
+  - **Iris:** RBF çekirdekli SVC hem testte (`0.9667` Accuracy) hem 5 katlı CV'de (`0.9665` Macro-F1) lider.
+  - **Şarap:** Tüm modeller testte 36 örneğin 35'ini doğru sınıflandırdı (`0.9722`); CV'de en kararlı model SVC (`0.9865`).
+  - **Diyabet:** Doğrusal ilişki ve çoklu doğrusal bağlantı nedeniyle L2 düzenlileştirmeli `Ridge` (`R² = 0.4541`, CV `0.4808`) ağaç topluluğunu geride bıraktı.
+
+---
+
+## Author
+
+**Esra Hatipoğlu** — [GitHub](https://github.com/EsraHatipoglu) · Licensed under [MIT](LICENSE)
